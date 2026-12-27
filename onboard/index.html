@@ -1,0 +1,483 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Linkdify | Client Onboarding</title>
+
+<style>
+:root {
+  --navy: #102b46;
+  --blue: #0a66c2;
+  --ink: #182635;
+  --muted: #64748b;
+  --line: #dce4ec;
+  --bg: #f3f6fa;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: Arial, sans-serif;
+  line-height: 1.6;
+}
+
+.wrap {
+  max-width: 850px;
+  margin: 38px auto;
+  padding: 0 18px;
+}
+
+.hero {
+  background: var(--navy);
+  color: white;
+  padding: 34px 38px;
+  border-radius: 18px 18px 0 0;
+}
+
+.brand {
+  font-size: 12px;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  color: #a9c8e6;
+  font-weight: 800;
+}
+
+h1 {
+  font-size: 30px;
+  margin: 10px 0;
+}
+
+.hero p { color: #d5e3ef; }
+
+form {
+  background: white;
+  padding: 32px 38px;
+  border-radius: 0 0 18px 18px;
+  box-shadow: 0 14px 40px #17324b12;
+}
+
+.section {
+  padding-bottom: 25px;
+  margin-bottom: 23px;
+  border-bottom: 1px solid var(--line);
+}
+
+.section:last-of-type {
+  border: 0;
+  margin-bottom: 8px;
+}
+
+h2 {
+  font-size: 19px;
+  margin: 0 0 3px;
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 13px;
+  margin-bottom: 19px;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.field { margin-bottom: 15px; }
+.full { grid-column: 1 / -1; }
+
+label {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  margin-bottom: 7px;
+}
+
+.required { color: #c0392b; }
+
+input:not([type="checkbox"]):not([type="file"]),
+textarea,
+select {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #cbd5e1;
+  border-radius: 9px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+}
+
+textarea {
+  min-height: 100px;
+  resize: vertical;
+}
+
+input:focus,
+textarea:focus {
+  outline: 2px solid #c5e0f7;
+  border-color: var(--blue);
+}
+
+.upload-box {
+  border: 1.5px dashed #9db4c9;
+  border-radius: 12px;
+  background: #f8fbfe;
+  padding: 22px;
+  text-align: center;
+  color: #49647d;
+}
+
+.upload-box p { font-size: 13px; }
+
+.upload-box input[type="file"] {
+  display: block;
+  max-width: 100%;
+  margin: 13px auto;
+}
+
+.upload-note {
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.contact-note {
+  background: #eef6fd;
+  border: 1px solid #d8e9f7;
+  border-radius: 10px;
+  padding: 13px 15px;
+  font-size: 13px;
+}
+
+.consent {
+  display: flex;
+  gap: 9px;
+  align-items: flex-start;
+  font-size: 13px;
+  font-weight: 500;
+}
+
+.consent input { margin-top: 4px; }
+
+button {
+  background: var(--blue);
+  color: white;
+  border: 0;
+  border-radius: 9px;
+  padding: 13px 21px;
+  font-size: 14px;
+  font-weight: 750;
+  cursor: pointer;
+}
+
+button:hover { background: #084f96; }
+
+@media(max-width:650px) {
+  .wrap { margin: 14px auto; }
+  .hero { padding: 26px 22px; }
+  form { padding: 24px 21px; }
+  h1 { font-size: 25px; }
+  .grid { grid-template-columns: 1fr; }
+  .full { grid-column: auto; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="wrap">
+
+<header class="hero">
+  <div class="brand">Linkdify · Client Onboarding</div>
+
+  <h1>Let's build your LinkedIn presence.</h1>
+
+  <p>
+    Tell us about your company, your vision and where
+    you want to go. Your answers will help our team
+    understand your brand and plan the right direction.
+  </p>
+</header>
+
+<form action="https://api.web3forms.com/submit"
+      method="POST"
+      id="linkdifyForm">
+
+  <!-- WEB3FORMS CONFIGURATION -->
+
+  <input type="hidden"
+         name="access_key"
+         value="c29c4f7d-b794-4618-aa8f-80dff94c738b">
+
+  <input type="hidden"
+         name="subject"
+         value="New Linkdify Client Onboarding Submission">
+
+  <input type="hidden"
+         name="from_name"
+         value="Linkdify Client Onboarding">
+
+  <!-- CUSTOM SUCCESS PAGE -->
+  <!-- Replace this URL with your hosted thank-you page -->
+
+  <input type="hidden"
+         name="redirect"
+         value="https://linkdify.in/onboard/thank-you/">
+
+  <!-- SPAM PROTECTION -->
+
+  <input type="checkbox"
+         name="botcheck"
+         style="display:none">
+
+  <!-- 01 BASIC DETAILS -->
+
+  <section class="section">
+
+    <h2>01 · Basic Details</h2>
+
+    <p class="hint">
+      A few details to help us identify your profile and business.
+    </p>
+
+    <div class="grid">
+
+      <div class="field">
+        <label>Full Name <span class="required">*</span></label>
+        <input type="text" name="Full Name" required>
+      </div>
+
+      <div class="field">
+        <label>LinkedIn Profile URL</label>
+        <input type="url"
+               name="LinkedIn Profile URL"
+               placeholder="https://www.linkedin.com/in/">
+      </div>
+
+      <div class="field">
+        <label>Company / Project Name <span class="required">*</span></label>
+        <input type="text"
+               name="Company / Project Name"
+               required>
+      </div>
+
+      <div class="field">
+        <label>Website (if any)</label>
+        <input type="url"
+               name="Website"
+               placeholder="https://">
+      </div>
+
+      <div class="field full">
+        <label>Best Contact Email <span class="required">*</span></label>
+        <input type="email" name="email" required>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- 02 BRAND VISION -->
+
+  <section class="section">
+
+    <h2>02 · Brand Vision</h2>
+
+    <p class="hint">
+      Help us understand the bigger picture behind your business.
+    </p>
+
+    <div class="field">
+      <label>
+        What is your vision for your company?
+        <span class="required">*</span>
+      </label>
+
+      <textarea name="Company Vision"
+        placeholder="Where do you want the company to go in the coming years?"
+        required></textarea>
+    </div>
+
+    <div class="field">
+      <label>
+        What problem are you solving in the market?
+        <span class="required">*</span>
+      </label>
+
+      <textarea name="Market Problem You Solve"
+        placeholder="What challenge do your customers face, and how do you solve it?"
+        required></textarea>
+    </div>
+
+  </section>
+
+  <!-- 03 AUDIENCE AND POSITIONING -->
+
+  <section class="section">
+
+    <h2>03 · Audience & Positioning</h2>
+
+    <p class="hint">
+      Who should your brand reach, connect with and influence?
+    </p>
+
+    <div class="field">
+      <label>
+        Who is your target audience?
+        <span class="required">*</span>
+      </label>
+
+      <textarea name="Target Audience"
+        placeholder="Business owners, CEOs, procurement managers, founders, specific industries..."
+        required></textarea>
+    </div>
+
+    <div class="field">
+      <label>Which regions or markets matter most to you?</label>
+
+      <textarea name="Priority Regions and Markets"
+        placeholder="UAE, Saudi Arabia, India, UK, USA..."></textarea>
+    </div>
+
+  </section>
+
+  <!-- 04 GOALS AND PRIORITIES -->
+
+  <section class="section">
+
+    <h2>04 · Goals & Priorities</h2>
+
+    <p class="hint">
+      Tell us what you want to achieve in the next six months.
+    </p>
+
+    <div class="field">
+      <label>
+        What are your top 3 goals for the next 6 months?
+        <span class="required">*</span>
+      </label>
+
+      <textarea name="Top 3 Goals for Next 6 Months"
+        placeholder="1.&#10;2.&#10;3."
+        required></textarea>
+    </div>
+
+  </section>
+
+  <!-- 05 STYLE AND PREFERENCES -->
+
+  <section class="section">
+
+    <h2>05 · Style & Preferences</h2>
+
+    <p class="hint">
+      Help us understand how you want your brand to communicate.
+    </p>
+
+    <div class="field">
+      <label>
+        How do you want your brand to be seen?
+        <span class="required">*</span>
+      </label>
+
+      <textarea name="Desired Brand Image"
+        placeholder="Trustworthy, innovative, premium, approachable, industry-leading..."
+        required></textarea>
+    </div>
+
+    <div class="field">
+      <label>Any specific brands or competitors you admire?</label>
+
+      <textarea name="Brands or Competitors Admired"
+        placeholder="Share names or links, and tell us what you like about them."></textarea>
+    </div>
+
+  </section>
+
+  <!-- 06 ASSETS AND CONTACT -->
+
+  <section class="section">
+
+    <h2>06 · Assets & Contact</h2>
+
+    <p class="hint">
+      Share any existing materials and tell us who we should coordinate with.
+    </p>
+
+    <div class="field">
+      <label>
+        Do you already have brand assets?
+        (logo, brand kit, photos)
+      </label>
+
+      <textarea name="Existing Brand Assets"
+        placeholder="Let us know what you have available."></textarea>
+    </div>
+
+ 
+
+
+    <div class="field">
+      <label>
+        Who will be our main point of contact from your team?
+        <span class="required">*</span>
+      </label>
+
+      <input type="text"
+             name="Main Point of Contact"
+             placeholder="Name and role"
+             required>
+    </div>
+
+    <div class="contact-note">
+      Please do not upload passwords, OTPs, identity
+      documents or confidential customer data.
+      LinkedIn access can be coordinated separately.
+    </div>
+
+  </section>
+
+  <!-- CONFIRMATION -->
+
+  <section class="section">
+
+    <label class="consent">
+
+      <input type="checkbox"
+             name="Confirmation"
+             value="I confirm the details provided are accurate and may be used by Linkdify for onboarding and LinkedIn strategy."
+             required>
+
+      <span>
+        I confirm that the information provided is accurate
+        and may be used by Linkdify for client onboarding
+        and LinkedIn strategy.
+        <span class="required">*</span>
+      </span>
+
+    </label>
+
+  </section>
+
+  <!-- SUBMIT -->
+
+  <button type="submit">
+    Submit Onboarding Form
+  </button>
+
+</form>
+
+</div>
+
+<!-- WEB3FORMS ADVANCED FILE UPLOADER -->
+
+<script src="https://web3forms.com/client/script.js"
+        async
+        defer></script>
+
+</body>
+</html>
